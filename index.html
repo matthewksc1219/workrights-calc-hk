@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>勞工權益計一計 WorkRights Calc HK｜遣散費・長服金・假期薪酬計算</title>
+<meta name="description" content="香港勞工權益免費計算器：遣散費／長期服務金（取消強積金對沖分段）、代通知金、年假／假日薪酬、疾病津貼、產假侍產假薪酬、強積金供款。按勞工處公式、只供參考、唔係法律意見。冇廣告、開源、資料只存裝置。">
+<meta property="og:title" content="勞工權益計一計 WorkRights Calc HK">
+<meta property="og:description" content="取消對沖分段計遣散費長服金，連代通知金、假期、病假、產假、強積金一站計清。免費冇廣告。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--ink:#1c2b21;--muted:#5a6f60;--brand:#14532d;--brand2:#d97706;--line:#dbe7dc;--chip:#e8f3e9;--warn:#fef3c7;--warnline:#f59e0b;--radius:18px;--fs:17px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.6}
+body.big{--fs:20px}body.huge{--fs:23px}
+body.contrast{--bg:#000;--card:#111;--ink:#fff;--muted:#e5e5e5;--brand:#22c55e;--line:#555;--chip:#222;--warn:#332b00}
+a{color:var(--brand);font-weight:600}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
+header.hero{background:linear-gradient(135deg,#052e16,#14532d 60%,#166534);color:#fff;padding:30px 0 24px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.25}
+.hero p{margin:0;color:#d9f2e2;max-width:660px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.toolbar .group{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1em;cursor:pointer;font-family:inherit}
+button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700;width:100%;font-size:1.1em}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav.toc a{background:var(--chip);padding:10px 14px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+section.card h2{margin:0 0 6px;font-size:1.35em;line-height:1.35}
+.hint{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select{width:100%;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-size:1em;background:var(--card);color:var(--ink);font-family:inherit}
+.result{margin-top:16px;background:var(--chip);border-radius:14px;padding:16px}
+.result .big-num{font-size:1.7em;font-weight:800;color:var(--brand);line-height:1.3}
+body.contrast .result .big-num{color:#4ade80}
+.result table{width:100%;border-collapse:collapse;margin-top:8px}
+.result td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.disclaimer{background:var(--warn);border:2px solid var(--warnline);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+body.simple .adv-only{display:none}
+.note{font-size:.92em;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:22px}
+footer{color:var(--muted);font-size:.92em;padding:8px 0 30px}
+#updateBar{display:none;background:var(--brand);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:16px}
+#updateBar button{background:#fff;color:var(--brand);border:none;margin-left:8px;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+@media print{.toolbar,nav.toc,button{display:none}section.card{break-inside:avoid}}
+</style>
+</head>
+<body class="simple">
+<header class="hero"><div class="wrap" style="padding-bottom:0">
+<h1 data-i18n="title">勞工權益計一計</h1>
+<p data-i18n="subtitle">WorkRights Calc HK — 遣散費／長服金（取消對沖分段）、代通知金、假期、病假、產假、強積金，一站計清。免費、冇廣告、資料只存你部裝置。</p>
+</div></header>
+<div class="wrap">
+<div id="updateBar" role="status"><span data-i18n="updateAvail">有新版本可用。</span><button id="updateBtn" data-i18n="updateNow">立即更新</button><button id="updateLater" data-i18n="updateLater">稍後</button></div>
+
+<div class="toolbar" role="group" aria-label="Settings">
+<div class="group" role="group" aria-label="Language">
+<button data-lang="tc" aria-pressed="true">繁體</button><button data-lang="sc" aria-pressed="false">简体</button><button data-lang="en" aria-pressed="false">English</button>
+</div>
+<div class="group" role="group" aria-label="Mode">
+<button id="modeSimple" aria-pressed="true" data-i18n="modeSimple">一般模式</button><button id="modeAdv" aria-pressed="false" data-i18n="modeAdv">進階模式</button>
+</div>
+<div class="group">
+<button id="fontBtn" data-i18n="fontSize">字體大小</button>
+<button id="contrastBtn" aria-pressed="false" data-i18n="contrast">高對比</button>
+<button id="readBtn" data-i18n="readAloud">朗讀結果</button>
+</div>
+</div>
+
+<div class="disclaimer" role="note">
+<strong data-i18n="disclaimerTitle">重要：只供參考，唔係法律意見。</strong>
+<span data-i18n="disclaimer">本程式按勞工處及積金局公開公式估算，實際權益視乎僱傭合約、工資組成、連續性合約資格及個別情況。金額有爭議時，請向勞工處勞資關係科查詢或尋求法律意見；法例詮釋以《僱傭條例》原文為準。</span>
+</div>
+
+<nav class="toc" aria-label="Calculators">
+<a href="#severance" data-i18n="navSev">遣散費／長服金</a>
+<a href="#notice" data-i18n="navNotice">代通知金</a>
+<a href="#leave" data-i18n="navLeave">年假／假日</a>
+<a href="#sick" data-i18n="navSick">疾病津貼</a>
+<a href="#family" class="adv-only" data-i18n="navFamily">產假／侍產假</a>
+<a href="#mpf" class="adv-only" data-i18n="navMpf">強積金</a>
+<a href="#checklist" class="adv-only" data-i18n="navCheck">離職清單</a>
+</nav>
+
+<section class="card" id="avgwage">
+<h2 data-i18n="avgTitle">第一步：計 12 個月平均工資</h2>
+<p class="hint" data-i18n="avgHint">假日薪酬、年假薪酬、疾病津貼、產假／侍產假薪酬、代通知金，都用「指明日期」前 12 個月平均工資計；未獲全薪嘅期間同該期間工資要剔除。受僱不足 12 個月就用較短期間。</p>
+<div class="grid">
+<div><label for="avgTotal" data-i18n="avgTotal">12 個月工資總額（HK$，包括佣金津貼）</label><input id="avgTotal" type="number" inputmode="decimal" min="0" value="216000"></div>
+<div><label for="avgDays" data-i18n="avgDays">期間日數（一般 365）</label><input id="avgDays" type="number" inputmode="numeric" min="1" value="365"></div>
+<div class="adv-only"><label for="avgExDays" data-i18n="avgExDays">剔除日數（未獲全薪期間）</label><input id="avgExDays" type="number" inputmode="numeric" min="0" value="0"></div>
+<div class="adv-only"><label for="avgExPay" data-i18n="avgExPay">剔除款額（該期間已獲工資 HK$）</label><input id="avgExPay" type="number" inputmode="decimal" min="0" value="0"></div>
+</div>
+<div class="result" aria-live="polite">
+<div><span data-i18n="dailyAvg">每日平均工資</span>：<span class="big-num" id="dailyAvgOut">—</span></div>
+<div><span data-i18n="monthlyAvg">每月平均工資</span>：<strong id="monthlyAvgOut">—</strong></div>
+</div>
+</section>
+
+<section class="card" id="severance">
+<h2 data-i18n="sevTitle">遣散費／長期服務金（取消對沖分段）</h2>
+<p class="hint" data-i18n="sevHint">2025 年 5 月 1 日（轉制日）起取消強積金對沖：轉制前部分用轉制日前最後一個月工資計，僱主強積金強制性供款仍可對沖；轉制後部分用離職前最後一個月工資計，強制性供款唔可以再對沖（自願性供款同按年資酬金仍可）。月薪上限 HK$22,500（每服務一年上限 HK$15,000），總上限 HK$390,000，超出部分由轉制後部分扣減。僱員亦可選用 12 個月平均工資做計算基礎。</p>
+<div class="grid">
+<div><label for="sevStart" data-i18n="startDate">入職日期</label><input id="sevStart" type="date" value="2021-05-01"></div>
+<div><label for="sevEnd" data-i18n="endDate">離職／終止合約日期</label><input id="sevEnd" type="date" value="2028-05-01"></div>
+<div><label for="sevWagePre" data-i18n="wagePre">轉制日前最後一個月工資（HK$）</label><input id="sevWagePre" type="number" inputmode="decimal" min="0" value="15000"></div>
+<div><label for="sevWageFinal" data-i18n="wageFinal">離職前最後一個月工資（HK$）</label><input id="sevWageFinal" type="number" inputmode="decimal" min="0" value="18000"></div>
+<div class="adv-only"><label for="sevMand" data-i18n="mpfMand">僱主強積金強制性供款累算權益（HK$）</label><input id="sevMand" type="number" inputmode="decimal" min="0" value="68400"></div>
+<div class="adv-only"><label for="sevVol" data-i18n="mpfVol">僱主強積金自願性供款累算權益（HK$）</label><input id="sevVol" type="number" inputmode="decimal" min="0" value="0"></div>
+<div class="adv-only"><label for="sevGrat" data-i18n="gratuity">按服務年數支付的酬金（HK$）</label><input id="sevGrat" type="number" inputmode="decimal" min="0" value="0"></div>
+</div>
+<p class="note adv-only" data-i18n="sevElig">資格提示：遣散費一般要連續性合約受僱滿 24 個月並因裁員等原因被解僱／停工；長期服務金一般要受僱滿 5 年並符合指定離職情況。兩者唔可以同時領取。2026 年 1 月 18 日起連續性合約門檻改為連續受僱 4 星期或以上、每星期最少 17 小時，或 4 星期合共不少於 68 小時（此前為每星期 18 小時）。</p>
+<div class="result" aria-live="polite" id="sevResult"></div>
+</section>
+
+<section class="card" id="notice">
+<h2 data-i18n="noticeTitle">代通知金</h2>
+<p class="hint" data-i18n="noticeHint">以每月平均工資乘通知期月數（另加日數部分用每日平均工資）。通知期按合約；冇訂明時一般不少於 1 個月，試用期內另有規定。</p>
+<div class="grid">
+<div><label for="noticeMonths" data-i18n="noticeMonths">通知期（月）</label><input id="noticeMonths" type="number" inputmode="decimal" min="0" step="0.5" value="1"></div>
+<div><label for="noticeDays" data-i18n="noticeDays">另加日數</label><input id="noticeDays" type="number" inputmode="numeric" min="0" value="0"></div>
+</div>
+<div class="result" aria-live="polite"><span data-i18n="noticeResult">代通知金估算</span>：<span class="big-num" id="noticeOut">—</span></div>
+</section>
+
+<section class="card" id="leave">
+<h2 data-i18n="leaveTitle">有薪年假／法定假日薪酬</h2>
+<p class="hint" data-i18n="leaveHint">年假日數按年資由 7 天遞增至 14 天（滿 1 年 7 天、滿 9 年或以上 14 天）；每日年假／假日薪酬等於每日平均工資。法定假日 2026 年起 15 天（2028 年 16 天、2030 年 17 天），受僱滿 3 個月先有假日薪酬，僱主唔可以「買假」。</p>
+<div class="grid">
+<div><label for="leaveYears" data-i18n="serviceYears">服務年期（年）</label><input id="leaveYears" type="number" inputmode="decimal" min="0" value="5"></div>
+<div><label for="leaveDays" data-i18n="leaveDaysInput">未放／要計薪酬的日數</label><input id="leaveDays" type="number" inputmode="decimal" min="0" value="10"></div>
+</div>
+<div class="result" aria-live="polite" id="leaveResult"></div>
+</section>
+
+<section class="card" id="sick">
+<h2 data-i18n="sickTitle">疾病津貼（有薪病假）</h2>
+<p class="hint" data-i18n="sickHint">每日疾病津貼等於每日平均工資的五分之四。一般要病假連續不少於 4 天、已累積足夠有薪病假同出示醫生證明。累積：首 12 個月每月 2 天，之後每月 4 天，上限 120 天。</p>
+<div class="grid">
+<div><label for="sickMonths" data-i18n="serviceMonths">服務月數</label><input id="sickMonths" type="number" inputmode="numeric" min="0" value="24"></div>
+<div><label for="sickDays" data-i18n="sickDaysInput">病假日數</label><input id="sickDays" type="number" inputmode="numeric" min="0" value="4"></div>
+</div>
+<div class="result" aria-live="polite" id="sickResult"></div>
+</section>
+
+<section class="card adv-only" id="family">
+<h2 data-i18n="familyTitle">產假薪酬／侍產假薪酬</h2>
+<p class="hint" data-i18n="familyHint">產假 14 星期，每日薪酬等於每日平均工資五分之四，第 11 至 14 星期上限 HK$80,000（僱主可向政府申領發還該部分）；一般要產假開始前連續性合約受僱滿 40 星期。侍產假 5 天，薪酬同為每日平均工資五分之四，一般要受僱不少於 40 星期。</p>
+<div class="grid">
+<div><label for="patDays" data-i18n="patDays">侍產假日數（最多 5）</label><input id="patDays" type="number" inputmode="numeric" min="0" max="5" value="5"></div>
+</div>
+<div class="result" aria-live="polite" id="familyResult"></div>
+</section>
+
+<section class="card adv-only" id="mpf">
+<h2 data-i18n="mpfTitle">強積金強制性供款</h2>
+<p class="hint" data-i18n="mpfHint">僱主同僱員各供有關入息 5%；僱員每月入息低於 HK$7,100 唔使供（僱主照供），入息上限 HK$30,000（每方每月最高 HK$1,500）。遣散費／長服金唔屬有關入息。</p>
+<div class="grid">
+<div><label for="mpfIncome" data-i18n="mpfIncome">每月有關入息（HK$）</label><input id="mpfIncome" type="number" inputmode="decimal" min="0" value="20000"></div>
+</div>
+<div class="result" aria-live="polite" id="mpfResult"></div>
+</section>
+
+<section class="card adv-only" id="checklist">
+<h2 data-i18n="checkTitle">離職結算清單</h2>
+<p class="hint" data-i18n="checkHint">逐項核對，唔好漏。勾選只存你部裝置。</p>
+<div id="checkList"></div>
+<p style="margin-top:16px"><button id="copyBtn" data-i18n="copySummary">複製計算摘要</button> <button id="printBtn" data-i18n="print">列印／儲存 PDF</button></p>
+<p class="note" id="copyMsg" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2 data-i18n="sourcesTitle">官方來源（核實日期：2026-12-22）</h2>
+<ul class="tight">
+<li><a href="https://www.op.labour.gov.hk/tc/faq.html" target="_blank" rel="noopener" data-i18n="src1">勞工處「取消強積金對沖安排」專題網站</a></li>
+<li><a href="https://www.labour.gov.hk/tc/public/pdf/wcp/ConciseGuide/EO_guide_full.pdf" target="_blank" rel="noopener" data-i18n="src2">勞工處《僱傭條例簡明指南》</a></li>
+<li><a href="https://www.labour.gov.hk/eng/news/latest_holidays2026.htm" target="_blank" rel="noopener" data-i18n="src3">勞工處 2026 年法定假日</a></li>
+<li><a href="https://www.mpfa.org.hk/mpf-system/mandatory-contributions/self-employed-persons" target="_blank" rel="noopener" data-i18n="src4">積金局強制性供款（最低／最高有關入息）</a></li>
+</ul>
+<p class="note" data-i18n="privacy">私隱：所有計算喺你部裝置完成，唔上傳、冇追蹤、冇廣告。偏好同清單只存本機。首次開啟需要網絡，之後可離線使用。</p>
+</section>
+
+<footer><span data-i18n="footer">勞工權益計一計 WorkRights Calc HK v1.0.0｜免費開源（MIT）｜只供參考，唔係法律意見</span></footer>
+</div>
+<script src="calc.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.WorkRightsCalc;
+var I18N={
+tc:{title:'勞工權益計一計',subtitle:'WorkRights Calc HK — 遣散費／長服金（取消對沖分段）、代通知金、假期、病假、產假、強積金，一站計清。免費、冇廣告、資料只存你部裝置。',updateAvail:'有新版本可用。',updateNow:'立即更新',updateLater:'稍後',modeSimple:'一般模式',modeAdv:'進階模式',fontSize:'字體大小',contrast:'高對比',readAloud:'朗讀結果',disclaimerTitle:'重要：只供參考，唔係法律意見。',disclaimer:'本程式按勞工處及積金局公開公式估算，實際權益視乎僱傭合約、工資組成、連續性合約資格及個別情況。金額有爭議時，請向勞工處勞資關係科查詢或尋求法律意見；法例詮釋以《僱傭條例》原文為準。',navSev:'遣散費／長服金',navNotice:'代通知金',navLeave:'年假／假日',navSick:'疾病津貼',navFamily:'產假／侍產假',navMpf:'強積金',navCheck:'離職清單',avgTitle:'第一步：計 12 個月平均工資',avgHint:'假日薪酬、年假薪酬、疾病津貼、產假／侍產假薪酬、代通知金，都用「指明日期」前 12 個月平均工資計；未獲全薪嘅期間同該期間工資要剔除。受僱不足 12 個月就用較短期間。',avgTotal:'12 個月工資總額（HK$，包括佣金津貼）',avgDays:'期間日數（一般 365）',avgExDays:'剔除日數（未獲全薪期間）',avgExPay:'剔除款額（該期間已獲工資 HK$）',dailyAvg:'每日平均工資',monthlyAvg:'每月平均工資',sevTitle:'遣散費／長期服務金（取消對沖分段）',sevHint:'2025 年 5 月 1 日（轉制日）起取消強積金對沖：轉制前部分用轉制日前最後一個月工資計，僱主強積金強制性供款仍可對沖；轉制後部分用離職前最後一個月工資計，強制性供款唔可以再對沖（自願性供款同按年資酬金仍可）。月薪上限 HK$22,500（每服務一年上限 HK$15,000），總上限 HK$390,000，超出部分由轉制後部分扣減。僱員亦可選用 12 個月平均工資做計算基礎。',startDate:'入職日期',endDate:'離職／終止合約日期',wagePre:'轉制日前最後一個月工資（HK$）',wageFinal:'離職前最後一個月工資（HK$）',mpfMand:'僱主強積金強制性供款累算權益（HK$）',mpfVol:'僱主強積金自願性供款累算權益（HK$）',gratuity:'按服務年數支付的酬金（HK$）',sevElig:'資格提示：遣散費一般要連續性合約受僱滿 24 個月並因裁員等原因被解僱／停工；長期服務金一般要受僱滿 5 年並符合指定離職情況。兩者唔可以同時領取。2026 年 1 月 18 日起連續性合約門檻改為連續受僱 4 星期或以上、每星期最少 17 小時，或 4 星期合共不少於 68 小時（此前為每星期 18 小時）。',noticeTitle:'代通知金',noticeHint:'以每月平均工資乘通知期月數（另加日數部分用每日平均工資）。通知期按合約；冇訂明時一般不少於 1 個月，試用期內另有規定。',noticeMonths:'通知期（月）',noticeDays:'另加日數',noticeResult:'代通知金估算',leaveTitle:'有薪年假／法定假日薪酬',leaveHint:'年假日數按年資由 7 天遞增至 14 天（滿 1 年 7 天、滿 9 年或以上 14 天）；每日年假／假日薪酬等於每日平均工資。法定假日 2026 年起 15 天（2028 年 16 天、2030 年 17 天），受僱滿 3 個月先有假日薪酬，僱主唔可以「買假」。',serviceYears:'服務年期（年）',leaveDaysInput:'未放／要計薪酬的日數',sickTitle:'疾病津貼（有薪病假）',sickHint:'每日疾病津貼等於每日平均工資的五分之四。一般要病假連續不少於 4 天、已累積足夠有薪病假同出示醫生證明。累積：首 12 個月每月 2 天，之後每月 4 天，上限 120 天。',serviceMonths:'服務月數',sickDaysInput:'病假日數',familyTitle:'產假薪酬／侍產假薪酬',familyHint:'產假 14 星期，每日薪酬等於每日平均工資五分之四，第 11 至 14 星期上限 HK$80,000（僱主可向政府申領發還該部分）；一般要產假開始前連續性合約受僱滿 40 星期。侍產假 5 天，薪酬同為每日平均工資五分之四，一般要受僱不少於 40 星期。',patDays:'侍產假日數（最多 5）',mpfTitle:'強積金強制性供款',mpfHint:'僱主同僱員各供有關入息 5%；僱員每月入息低於 HK$7,100 唔使供（僱主照供），入息上限 HK$30,000（每方每月最高 HK$1,500）。遣散費／長服金唔屬有關入息。',mpfIncome:'每月有關入息（HK$）',checkTitle:'離職結算清單',checkHint:'逐項核對，唔好漏。勾選只存你部裝置。',copySummary:'複製計算摘要',print:'列印／儲存 PDF',sourcesTitle:'官方來源（核實日期：2026-12-22）',src1:'勞工處「取消強積金對沖安排」專題網站',src2:'勞工處《僱傭條例簡明指南》',src3:'勞工處 2026 年法定假日',src4:'積金局強制性供款（最低／最高有關入息）',privacy:'私隱：所有計算喺你部裝置完成，唔上傳、冇追蹤、冇廣告。偏好同清單只存本機。首次開啟需要網絡，之後可離線使用。',footer:'勞工權益計一計 WorkRights Calc HK v1.0.0｜免費開源（MIT）｜只供參考，唔係法律意見',
+rPreYears:'轉制前年資',rPostYears:'轉制後年資',rPre:'轉制前部分',rPost:'轉制後部分',rTotal:'遣散費／長服金總額',rMandOff:'強制性供款對沖（只限轉制前）',rVolOff:'自願性供款／酬金對沖',rPays:'僱主仍須支付',rKept:'強制性供款保留喺強積金戶口',rCapped:'已觸及 HK$390,000 總上限（超出由轉制後部分扣減）',rYears:'年',rEntitled:'法定年假日數',rLeavePay:'假期薪酬估算',rAccrued:'已累積有薪病假（天）',rSickPay:'疾病津貼估算',rSickWarn:'提示：病假連續少於 4 天一般唔符合疾病津貼資格（懷孕相關缺勤除外）。',rMat1:'產假薪酬首 10 星期',rMat2:'第 11–14 星期（上限 HK$80,000）',rMatTotal:'產假薪酬總額',rPat:'侍產假薪酬',rMpfEr:'僱主供款',rMpfEe:'僱員供款',rMpfTotal:'每月供款總額',copied:'已複製摘要。',copyFail:'複製失敗，請用列印功能。',
+checks:['未付工資（至最後工作日）','代通知金（如適用）','未放年假薪酬','法定假日薪酬','疾病津貼／產假／侍產假薪酬','遣散費或長期服務金（分段核對）','年終酬金（如合約訂明）','強積金供款已交至最後供款期','稅務：僱主通知稅務局（IR56F/IR56G）','保留糧單、合約、強積金結單作紀錄']},
+sc:{title:'劳工权益计一计',subtitle:'WorkRights Calc HK — 遣散费／长服金（取消对冲分段）、代通知金、假期、病假、产假、强积金，一站计清。免费、没广告、资料只存你部装置。',updateAvail:'有新版本可用。',updateNow:'立即更新',updateLater:'稍后',modeSimple:'一般模式',modeAdv:'进阶模式',fontSize:'字体大小',contrast:'高对比',readAloud:'朗读结果',disclaimerTitle:'重要：只供参考，不是法律意见。',disclaimer:'本程式按劳工处及积金局公开公式估算，实际权益视乎雇佣合约、工资组成、连续性合约资格及个别情况。金额有争议时，请向劳工处劳资关系科查询或寻求法律意见；法例诠释以《雇佣条例》原文为准。',navSev:'遣散费／长服金',navNotice:'代通知金',navLeave:'年假／假日',navSick:'疾病津贴',navFamily:'产假／侍产假',navMpf:'强积金',navCheck:'离职清单',avgTitle:'第一步：计 12 个月平均工资',avgHint:'假日薪酬、年假薪酬、疾病津贴、产假／侍产假薪酬、代通知金，都用「指明日期」前 12 个月平均工资计；未获全薪的期间及该期间工资要剔除。受雇不足 12 个月就用较短期间。',avgTotal:'12 个月工资总额（HK$，包括佣金津贴）',avgDays:'期间日数（一般 365）',avgExDays:'剔除日数（未获全薪期间）',avgExPay:'剔除款额（该期间已获工资 HK$）',dailyAvg:'每日平均工资',monthlyAvg:'每月平均工资',sevTitle:'遣散费／长期服务金（取消对冲分段）',sevHint:'2025 年 5 月 1 日（转制日）起取消强积金对冲：转制前部分用转制日前最后一个月工资计，雇主强积金强制性供款仍可对冲；转制后部分用离职前最后一个月工资计，强制性供款不可再对冲（自愿性供款及按年资酬金仍可）。月薪上限 HK$22,500（每服务一年上限 HK$15,000），总上限 HK$390,000，超出部分由转制后部分扣减。雇员亦可选 12 个月平均工资作计算基础。',startDate:'入职日期',endDate:'离职／终止合约日期',wagePre:'转制日前最后一个月工资（HK$）',wageFinal:'离职前最后一个月工资（HK$）',mpfMand:'雇主强积金强制性供款累算权益（HK$）',mpfVol:'雇主强积金自愿性供款累算权益（HK$）',gratuity:'按服务年数支付的酬金（HK$）',sevElig:'资格提示：遣散费一般要连续性合约受雇满 24 个月并因裁员等原因被解雇／停工；长期服务金一般要受雇满 5 年并符合指定离职情况。两者不可同时领取。2026 年 1 月 18 日起连续性合约门槛改为连续受雇 4 星期或以上、每星期最少 17 小时，或 4 星期合共不少于 68 小时（此前为每星期 18 小时）。',noticeTitle:'代通知金',noticeHint:'以每月平均工资乘通知期月数（另加日数部分用每日平均工资）。通知期按合约；没订明时一般不少于 1 个月，试用期内另有规定。',noticeMonths:'通知期（月）',noticeDays:'另加日数',noticeResult:'代通知金估算',leaveTitle:'有薪年假／法定假日薪酬',leaveHint:'年假日数按年资由 7 天递增至 14 天（满 1 年 7 天、满 9 年或以上 14 天）；每日年假／假日薪酬等于每日平均工资。法定假日 2026 年起 15 天（2028 年 16 天、2030 年 17 天），受雇满 3 个月才有假日薪酬，雇主不可「买假」。',serviceYears:'服务年期（年）',leaveDaysInput:'未放／要计薪酬的日数',sickTitle:'疾病津贴（有薪病假）',sickHint:'每日疾病津贴等于每日平均工资的五分之四。一般要病假连续不少于 4 天、已累积足够有薪病假及出示医生证明。累积：首 12 个月每月 2 天，之后每月 4 天，上限 120 天。',serviceMonths:'服务月数',sickDaysInput:'病假日数',familyTitle:'产假薪酬／侍产假薪酬',familyHint:'产假 14 星期，每日薪酬等于每日平均工资五分之四，第 11 至 14 星期上限 HK$80,000（雇主可向政府申领发还该部分）；一般要产假开始前连续性合约受雇满 40 星期。侍产假 5 天，薪酬同为每日平均工资五分之四，一般要受雇不少于 40 星期。',patDays:'侍产假日数（最多 5）',mpfTitle:'强积金强制性供款',mpfHint:'雇主及雇员各供有关入息 5%；雇员每月入息低于 HK$7,100 无须供（雇主照供），入息上限 HK$30,000（每方每月最高 HK$1,500）。遣散费／长服金不属有关入息。',mpfIncome:'每月有关入息（HK$）',checkTitle:'离职结算清单',checkHint:'逐项核对，不要漏。勾选只存你部装置。',copySummary:'复制计算摘要',print:'打印／储存 PDF',sourcesTitle:'官方来源（核实日期：2026-12-22）',src1:'劳工处「取消强积金对冲安排」专题网站',src2:'劳工处《雇佣条例简明指南》',src3:'劳工处 2026 年法定假日',src4:'积金局强制性供款（最低／最高有关入息）',privacy:'私隐：所有计算在你部装置完成，不上传、没追踪、没广告。偏好及清单只存本机。首次开启需要网络，之后可离线使用。',footer:'劳工权益计一计 WorkRights Calc HK v1.0.0｜免费开源（MIT）｜只供参考，不是法律意见',
+rPreYears:'转制前年资',rPostYears:'转制后年资',rPre:'转制前部分',rPost:'转制后部分',rTotal:'遣散费／长服金总额',rMandOff:'强制性供款对冲（只限转制前）',rVolOff:'自愿性供款／酬金对冲',rPays:'雇主仍须支付',rKept:'强制性供款保留在强积金户口',rCapped:'已触及 HK$390,000 总上限（超出由转制后部分扣减）',rYears:'年',rEntitled:'法定年假日数',rLeavePay:'假期薪酬估算',rAccrued:'已累积有薪病假（天）',rSickPay:'疾病津贴估算',rSickWarn:'提示：病假连续少于 4 天一般不符合疾病津贴资格（怀孕相关缺勤除外）。',rMat1:'产假薪酬首 10 星期',rMat2:'第 11–14 星期（上限 HK$80,000）',rMatTotal:'产假薪酬总额',rPat:'侍产假薪酬',rMpfEr:'雇主供款',rMpfEe:'雇员供款',rMpfTotal:'每月供款总额',copied:'已复制摘要。',copyFail:'复制失败，请用打印功能。',
+checks:['未付工资（至最后工作日）','代通知金（如适用）','未放年假薪酬','法定假日薪酬','疾病津贴／产假／侍产假薪酬','遣散费或长期服务金（分段核对）','年终酬金（如合约订明）','强积金供款已交至最后供款期','税务：雇主通知税务局（IR56F/IR56G）','保留粮单、合约、强积金结单作纪录']},
+en:{title:'WorkRights Calc HK',subtitle:'Severance / long service payment (MPF offsetting abolition split), payment in lieu of notice, leave, sickness, maternity and MPF — in one place. Free, no ads, data stays on your device.',updateAvail:'A new version is available.',updateNow:'Update now',updateLater:'Later',modeSimple:'Simple mode',modeAdv:'Advanced mode',fontSize:'Font size',contrast:'High contrast',readAloud:'Read results',disclaimerTitle:'Important: reference only, not legal advice.',disclaimer:'Estimates follow published Labour Department and MPFA formulas. Actual entitlements depend on your contract, wage composition, continuous-contract status and individual circumstances. For disputes, contact the Labour Department or seek legal advice; the Employment Ordinance prevails.',navSev:'Severance / LSP',navNotice:'Notice pay',navLeave:'Leave / holidays',navSick:'Sickness allowance',navFamily:'Maternity / paternity',navMpf:'MPF',navCheck:'Exit checklist',avgTitle:'Step 1: 12-month average wages',avgHint:'Holiday pay, annual leave pay, sickness allowance, maternity/paternity pay and payment in lieu of notice use average wages in the 12 months before the specified date; periods not paid full wages and pay for them are excluded. Shorter employment uses the shorter period.',avgTotal:'Total wages in 12 months (HK$, incl. commission & allowances)',avgDays:'Days in period (usually 365)',avgExDays:'Excluded days (not paid full wages)',avgExPay:'Excluded pay (wages for that period, HK$)',dailyAvg:'Average daily wages',monthlyAvg:'Average monthly wages',sevTitle:'Severance / long service payment (offsetting abolition split)',sevHint:'MPF offsetting was abolished on 1 May 2025 (transition date). The pre-transition part uses wages in the last month before that date and may still be offset by employer mandatory MPF; the post-transition part uses final-month wages and cannot be offset by mandatory MPF (voluntary contributions and service gratuities still can). Wage cap HK$22,500 (HK$15,000 per year of service), overall cap HK$390,000 deducted from the post-transition part. Employees may instead choose 12-month average wages.',startDate:'Employment start date',endDate:'Termination date',wagePre:'Last monthly wages before transition date (HK$)',wageFinal:'Last monthly wages before termination (HK$)',mpfMand:'Employer mandatory MPF accrued benefits (HK$)',mpfVol:'Employer voluntary MPF accrued benefits (HK$)',gratuity:'Gratuity based on years of service (HK$)',sevElig:'Eligibility: severance generally requires 24 months under a continuous contract and dismissal/layoff due to redundancy; long service payment generally requires 5 years and specified circumstances. Both cannot be claimed together. From 18 Jan 2026, a continuous contract means 4+ consecutive weeks with at least 17 hours/week, or 68+ hours over 4 weeks (previously 18 hours/week).',noticeTitle:'Payment in lieu of notice',noticeHint:'Average monthly wages × notice months (plus average daily wages for extra days). Notice period follows the contract; if unspecified, generally at least 1 month, with separate probation rules.',noticeMonths:'Notice period (months)',noticeDays:'Extra days',noticeResult:'Estimated payment in lieu',leaveTitle:'Annual leave / statutory holiday pay',leaveHint:'Annual leave rises from 7 to 14 days with service (7 days after 1 year, 14 after 9+ years); daily leave/holiday pay equals average daily wages. Statutory holidays: 15 days from 2026 (16 in 2028, 17 in 2030); holiday pay requires 3 months of continuous contract, and employers cannot buy out holidays.',serviceYears:'Years of service',leaveDaysInput:'Untaken / payable days',sickTitle:'Sickness allowance (paid sick leave)',sickHint:'Daily sickness allowance is four-fifths of average daily wages. Generally requires at least 4 consecutive sick days, sufficient accrued paid sick leave and a medical certificate. Accrual: 2 days/month in the first 12 months, then 4/month, capped at 120 days.',serviceMonths:'Months of service',sickDaysInput:'Sick leave days',familyTitle:'Maternity / paternity pay',familyHint:'14 weeks maternity leave at four-fifths of average daily wages; weeks 11–14 capped at HK$80,000 (employer may claim reimbursement). Generally requires 40 weeks under a continuous contract before leave starts. Paternity leave is 5 days at four-fifths, generally requiring 40+ weeks of service.',patDays:'Paternity leave days (max 5)',mpfTitle:'MPF mandatory contributions',mpfHint:'Employer and employee each contribute 5% of relevant income; employees earning under HK$7,100/month need not contribute (employer still does); income cap HK$30,000 (max HK$1,500 each per month). Severance/LSP are not relevant income.',mpfIncome:'Monthly relevant income (HK$)',checkTitle:'Final payment checklist',checkHint:'Check each item. Ticks stay on your device only.',copySummary:'Copy summary',print:'Print / save PDF',sourcesTitle:'Official sources (checked 2026-12-22)',src1:'Labour Department: Abolition of MPF Offsetting Arrangement',src2:'Labour Department: Concise Guide to the Employment Ordinance',src3:'Labour Department: Statutory Holidays 2026',src4:'MPFA: Mandatory contributions (min/max relevant income)',privacy:'Privacy: all calculations run on your device — no uploads, no tracking, no ads. Preferences and checklist stay local. First open needs network; afterwards it works offline.',footer:'WorkRights Calc HK v1.0.0 | Free & open source (MIT) | Reference only, not legal advice',
+rPreYears:'Pre-transition service',rPostYears:'Post-transition service',rPre:'Pre-transition part',rPost:'Post-transition part',rTotal:'Total severance / LSP',rMandOff:'Mandatory MPF offset (pre-transition only)',rVolOff:'Voluntary MPF / gratuity offset',rPays:'Employer still pays',rKept:'Mandatory MPF kept in your account',rCapped:'HK$390,000 cap reached (excess deducted from post-transition part)',rYears:'years',rEntitled:'Statutory annual leave days',rLeavePay:'Estimated leave pay',rAccrued:'Accrued paid sick leave (days)',rSickPay:'Estimated sickness allowance',rSickWarn:'Note: fewer than 4 consecutive sick days generally does not qualify (except pregnancy-related absence).',rMat1:'Maternity pay, first 10 weeks',rMat2:'Weeks 11–14 (cap HK$80,000)',rMatTotal:'Total maternity pay',rPat:'Paternity pay',rMpfEr:'Employer contribution',rMpfEe:'Employee contribution',rMpfTotal:'Total monthly contribution',copied:'Summary copied.',copyFail:'Copy failed — please use Print.',
+checks:['Unpaid wages up to last working day','Payment in lieu of notice (if applicable)','Untaken annual leave pay','Statutory holiday pay','Sickness / maternity / paternity pay','Severance or long service payment (check split)','End-of-year payment (if in contract)','MPF contributions paid to final period','Tax: employer notifies IRD (IR56F/IR56G)','Keep payslips, contract and MPF statements']}
+};
+var lang=localStorage.getItem('wr-lang')||'tc';
+var mode=localStorage.getItem('wr-mode')||'simple';
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.tc[k]||k;}
+function $(id){return document.getElementById(id);}
+function money(n){return 'HK$'+Number(n||0).toLocaleString('en-HK',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function val(id){return parseFloat($(id).value)||0;}
+var lastSummary='';
+function row(label,value){return '<tr><td>'+label+'</td><td>'+value+'</td></tr>';}
+function calc(){
+ var avg=C.averageWages(val('avgTotal'),val('avgDays')||365,val('avgExDays'),val('avgExPay'));
+ $('dailyAvgOut').textContent=money(avg.daily);
+ $('monthlyAvgOut').textContent=money(avg.monthly);
+ var sev=C.severance({start:$('sevStart').value,end:$('sevEnd').value,wagePre:val('sevWagePre'),wageFinal:val('sevWageFinal'),mpfMandatory:val('sevMand'),mpfVoluntary:val('sevVol'),gratuity:val('sevGrat')});
+ $('sevResult').innerHTML='<div><span>'+t('rPays')+'</span>：<span class="big-num">'+money(sev.employerPays)+'</span></div><table>'+
+  row(t('rPreYears'),sev.preYears+' '+t('rYears'))+row(t('rPostYears'),sev.postYears+' '+t('rYears'))+
+  row(t('rPre'),money(sev.preAmount))+row(t('rPost'),money(sev.postAmount))+row(t('rTotal'),money(sev.total))+
+  row(t('rMandOff'),'- '+money(sev.mandatoryOffset))+row(t('rVolOff'),'- '+money(sev.voluntaryOffset))+
+  row(t('rKept'),money(sev.mandatoryKept))+'</table>'+(sev.capped?'<p class="note">'+t('rCapped')+'</p>':'');
+ var notice=C.paymentInLieu(avg.monthly,val('noticeMonths'),avg.daily,val('noticeDays'));
+ $('noticeOut').textContent=money(notice);
+ var entitled=C.annualLeaveDays(val('leaveYears'));
+ var leavePay=C.leavePay(avg.daily,val('leaveDays'));
+ $('leaveResult').innerHTML='<table>'+row(t('rEntitled'),entitled)+row(t('rLeavePay'),money(leavePay))+'</table>';
+ var accrued=C.sickLeaveAccrued(val('sickMonths'));
+ var sickPay=C.sicknessAllowance(avg.daily,val('sickDays'));
+ $('sickResult').innerHTML='<table>'+row(t('rAccrued'),accrued)+row(t('rSickPay'),money(sickPay))+'</table>'+(val('sickDays')>0&&val('sickDays')<4?'<p class="note">'+t('rSickWarn')+'</p>':'');
+ var mat=C.maternityPay(avg.daily), pat=C.paternityPay(avg.daily,val('patDays'));
+ $('familyResult').innerHTML='<table>'+row(t('rMat1'),money(mat.first10Weeks))+row(t('rMat2'),money(mat.last4Weeks))+row(t('rMatTotal'),money(mat.total))+row(t('rPat'),money(pat))+'</table>';
+ var m=C.mpf(val('mpfIncome'));
+ $('mpfResult').innerHTML='<table>'+row(t('rMpfEr'),money(m.employer))+row(t('rMpfEe'),money(m.employee))+row(t('rMpfTotal'),money(m.total))+'</table>';
+ lastSummary=[t('title')+' WorkRights Calc HK',t('dailyAvg')+': '+money(avg.daily),t('monthlyAvg')+': '+money(avg.monthly),t('rTotal')+': '+money(sev.total)+' ('+t('rPre')+' '+money(sev.preAmount)+' / '+t('rPost')+' '+money(sev.postAmount)+')',t('rPays')+': '+money(sev.employerPays),t('noticeResult')+': '+money(notice),t('rLeavePay')+': '+money(leavePay),t('rSickPay')+': '+money(sickPay),t('disclaimerTitle')].join('\n');
+}
+function applyLang(){
+ document.documentElement.lang=lang==='en'?'en':(lang==='sc'?'zh-Hans':'zh-Hant');
+ document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false');});
+ renderChecks(); calc();
+}
+function applyMode(){
+ document.body.classList.toggle('simple',mode==='simple');
+ $('modeSimple').setAttribute('aria-pressed',mode==='simple'?'true':'false');
+ $('modeAdv').setAttribute('aria-pressed',mode==='adv'?'true':'false');
+ localStorage.setItem('wr-mode',mode);
+}
+function renderChecks(){
+ var saved={}; try{saved=JSON.parse(localStorage.getItem('wr-checks')||'{}');}catch(e){}
+ $('checkList').innerHTML=t('checks').map(function(c,i){
+  return '<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:8px 0"><input type="checkbox" data-check="'+i+'" '+(saved[i]?'checked':'')+' style="width:26px;height:26px;min-height:26px;flex:none"><span>'+c+'</span></label>';
+ }).join('');
+ document.querySelectorAll('[data-check]').forEach(function(cb){cb.addEventListener('change',function(){
+  var s={}; try{s=JSON.parse(localStorage.getItem('wr-checks')||'{}');}catch(e){}
+  s[cb.getAttribute('data-check')]=cb.checked; localStorage.setItem('wr-checks',JSON.stringify(s));
+ });});
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){lang=b.getAttribute('data-lang');localStorage.setItem('wr-lang',lang);applyLang();});});
+$('modeSimple').addEventListener('click',function(){mode='simple';applyMode();});
+$('modeAdv').addEventListener('click',function(){mode='adv';applyMode();});
+var fontStep=parseInt(localStorage.getItem('wr-font')||'0',10);
+function applyFont(){document.body.classList.toggle('big',fontStep===1);document.body.classList.toggle('huge',fontStep===2);localStorage.setItem('wr-font',String(fontStep));}
+$('fontBtn').addEventListener('click',function(){fontStep=(fontStep+1)%3;applyFont();});
+var contrast=localStorage.getItem('wr-contrast')==='1';
+function applyContrast(){document.body.classList.toggle('contrast',contrast);$('contrastBtn').setAttribute('aria-pressed',contrast?'true':'false');localStorage.setItem('wr-contrast',contrast?'1':'0');}
+$('contrastBtn').addEventListener('click',function(){contrast=!contrast;applyContrast();});
+$('readBtn').addEventListener('click',function(){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(lastSummary);
+ u.lang=lang==='en'?'en-HK':(lang==='sc'?'zh-CN':'zh-HK'); u.rate=1;
+ speechSynthesis.speak(u);
+});
+$('copyBtn').addEventListener('click',function(){
+ function done(ok){$('copyMsg').textContent=ok?t('copied'):t('copyFail');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastSummary).then(function(){done(true);},function(){done(false);});}
+ else done(false);
+});
+$('printBtn').addEventListener('click',function(){window.print();});
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+applyFont();applyContrast();applyMode();applyLang();
+// Gentle version check (once a day, silent offline)
+(function(){
+ var last=parseInt(localStorage.getItem('wr-vercheck')||'0',10);
+ if(Date.now()-last<86400000)return;
+ fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(v){
+  localStorage.setItem('wr-vercheck',String(Date.now()));
+  if(v.version&&v.version!=='1.0.0'&&localStorage.getItem('wr-skipver')!==v.version){
+   $('updateBar').style.display='block';
+   $('updateBtn').onclick=function(){location.reload();};
+   $('updateLater').onclick=function(){$('updateBar').style.display='none';localStorage.setItem('wr-skipver',v.version);};
+  }
+ }).catch(function(){});
+})();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
