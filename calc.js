@@ -108,6 +108,49 @@
   function paternityPay(dailyAvg, days) { return round2(num(dailyAvg) * 4 / 5 * Math.min(num(days) || 5, 5)); }
 
   // MPF mandatory contributions (monthly relevant income)
+  // Daily / piece-rate severance & LSP: per year = wages of any 18 days chosen
+  // from the last 30 normal working days (pre-transition and final separately),
+  // capped at HK$15,000 per year; same split/offset/cap rules as monthly.
+  function severanceDaily(opts) {
+    opts = opts || {};
+    var start = opts.start, end = opts.end;
+    var perPre = Math.min(num(opts.wages18Pre), PER_YEAR_CAP);
+    var perFinal = Math.min(num(opts.wages18Final), PER_YEAR_CAP);
+    var crosses = start && end && start < TRANSITION && end >= TRANSITION;
+    var preYears = 0, postYears = 0;
+    if (crosses) { preYears = yearsBetween(start, TRANSITION); postYears = yearsBetween(TRANSITION, end); }
+    else if (start && end && end < TRANSITION) { preYears = yearsBetween(start, end); }
+    else { postYears = yearsBetween(start, end); }
+    var pre = perPre * preYears, post = perFinal * postYears;
+    if (start && end && end < TRANSITION) pre = perFinal * preYears;
+    var capped = false;
+    if (pre + post > TOTAL_CAP) { capped = true; post = Math.max(0, TOTAL_CAP - pre); if (pre > TOTAL_CAP) pre = TOTAL_CAP; }
+    var total = pre + post;
+    var mand = num(opts.mpfMandatory), vol = num(opts.mpfVoluntary), grat = num(opts.gratuity);
+    var mandUsed = Math.min(mand, pre);
+    var flex = vol + grat;
+    var flexUsedPre = Math.min(flex, pre - mandUsed);
+    var flexUsedPost = Math.min(flex - flexUsedPre, post);
+    var offsetTotal = mandUsed + flexUsedPre + flexUsedPost;
+    return { crosses: !!crosses, preYears: round2(preYears*100)/100, postYears: round2(postYears*100)/100,
+      totalYears: round2((preYears+postYears)*100)/100, preAmount: round2(pre), postAmount: round2(post),
+      total: round2(total), capped: capped, mandatoryOffset: round2(mandUsed),
+      voluntaryOffset: round2(flexUsedPre+flexUsedPost), offsetTotal: round2(offsetTotal),
+      employerPays: round2(total-offsetTotal), mandatoryKept: round2(mand-mandUsed),
+      perYearPre: round2(perPre), perYearFinal: round2(perFinal) };
+  }
+
+  // Statutory minimum wage check for one wage period.
+  // Rate HK$43.10/hour from 2026-05-01 (Labour Department, annual review).
+  var SMW_RATE = 43.1;
+  function minWageCheck(hours, pay, rate) {
+    var h = num(hours), paid = num(pay), r = num(rate) || SMW_RATE;
+    var required = h * r;
+    return { rate: r, hours: h, required: round2(required), paid: round2(paid),
+      shortfall: round2(Math.max(0, required - paid)),
+      hourly: h > 0 ? round2(paid / h * 100) / 100 : 0, ok: paid >= required };
+  }
+
   function mpf(monthlyIncome) {
     var inc = num(monthlyIncome);
     var employer = Math.min(inc, 30000) * 0.05;
@@ -117,7 +160,7 @@
 
   var api = { TRANSITION: TRANSITION, yearsBetween: yearsBetween, severance: severance,
     averageWages: averageWages, paymentInLieu: paymentInLieu, annualLeaveDays: annualLeaveDays,
-    leavePay: leavePay, sicknessAllowance: sicknessAllowance, sickLeaveAccrued: sickLeaveAccrued,
+    leavePay: leavePay, sicknessAllowance: sicknessAllowance, sickLeaveAccrued: sickLeaveAccrued, severanceDaily: severanceDaily, minWageCheck: minWageCheck, SMW_RATE: SMW_RATE,
     maternityPay: maternityPay, paternityPay: paternityPay, mpf: mpf, round2: round2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.WorkRightsCalc = api;

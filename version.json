@@ -1,1 +1,10 @@
-{"version": "1.0.0", "released": "2026-12-22"}
+{
+  "version": "1.1.0",
+  "released": "2026-12-24",
+  "url": "https://github.com/matthewksc1219/workrights-calc-hk",
+  "notes": {
+    "zh-Hant": "新增日薪／件薪遣散費長服金（任選18天工資）同法定最低工資核對（2026-05-01起每小時HK$43.1）",
+    "zh-Hans": "新增日薪／件薪遣散费长服金（任选18天工资）及法定最低工资核对（2026-05-01起每小时HK$43.1）",
+    "en": "Daily/piece-rate severance & LSP (chosen 18 days wages) and statutory minimum wage check (HK$43.1/hour from 1 May 2026)"
+  }
+}

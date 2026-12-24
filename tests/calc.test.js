@@ -41,3 +41,20 @@ m = C.mpf(50000); eq(m.employer, 1500, 'mpf cap er'); eq(m.employee, 1500, 'mpf 
 eq(Math.round(C.yearsBetween('2021-05-01', '2025-05-01')), 4, 'yearsBetween');
 
 console.log(`All ${n} tests passed`);
+
+// v1.1.0 daily/piece-rate: 18-day sums 10,000 pre (4y) + 12,000 final (3y)
+r = C.severanceDaily({ start:'2021-05-01', end:'2028-05-01', wages18Pre:10000, wages18Final:12000, mpfMandatory:30000 });
+eq(r.preAmount,40000,'daily pre'); eq(r.postAmount,36000,'daily post'); eq(r.total,76000,'daily total');
+eq(r.mandatoryOffset,30000,'daily mandatory pre only'); eq(r.employerPays,46000,'daily pays');
+// per-year cap 15,000
+r = C.severanceDaily({ start:'2025-05-01', end:'2030-05-01', wages18Final:20000 });
+eq(r.perYearFinal,15000,'daily per-year cap'); eq(r.total,75000,'daily capped total');
+// total cap excess from post
+r = C.severanceDaily({ start:'2005-05-01', end:'2035-05-01', wages18Pre:15000, wages18Final:15000 });
+eq(r.total,390000,'daily total cap'); eq(r.postAmount,90000,'daily post reduced');
+// minimum wage: 208h x 43.1 = 8964.8
+let smw = C.minWageCheck(208, 9000); eq(smw.required,8964.8,'smw required'); eq(smw.ok,true,'smw ok'); eq(smw.shortfall,0,'smw no shortfall');
+smw = C.minWageCheck(208, 8000); eq(smw.ok,false,'smw not ok'); eq(smw.shortfall,964.8,'smw shortfall');
+smw = C.minWageCheck(208.75, 8997.1, 43.1); eq(smw.required,8997.13,'smw fractional hours');
+eq(C.SMW_RATE,43.1,'smw rate 2026');
+console.log(`v1.1.0 extra tests passed (total assertions now ${n})`);
